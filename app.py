@@ -1,9 +1,10 @@
-from flask import Flask, request, jsonify, send_from_directory
-from werkzeug.utils import secure_filename
-import sqlite3
 import os
+import sqlite3
 import uuid
 from contextlib import contextmanager
+
+from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
