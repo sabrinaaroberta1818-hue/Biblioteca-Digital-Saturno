@@ -1,9 +1,14 @@
-
 name: Validacao do Projeto
 
 on:
   push:
+    branches:
+      - main
+
   pull_request:
+    branches:
+      - main
+
   workflow_dispatch:
 
 permissions:
@@ -16,20 +21,29 @@ jobs:
 
     steps:
       - name: Baixar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22"
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
 
       - name: Verificar sintaxe Python
         run: python -m compileall -q app.py
 
       - name: Verificar sintaxe JavaScript
         run: node --check js/app.js
+
+      - name: Verificar qualidade Python
+        run: ruff check app.py
+
+      - name: Executar testes
+        run: pytest -v
